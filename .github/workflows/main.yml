@@ -1,13 +1,26 @@
-name: Harvest Tests        ← название проверки, оно появится во вкладке Actions
+name: Harvest Tests
 
-on:                        ← когда запускать:
-  push:                    ←   при каждой отправке кода (push)
-  pull_request:            ←   и при создании Pull Request
+on:
+  push:
+    branches: [ main, feature/name-label ]
+  pull_request:
+    branches: [ main ]
 
-jobs:                      ← какие работы выполнить:
-  test:                    ←   работа с именем test
-    runs-on: windows-latest   ← на виртуальной машине с Windows
-    steps:                    ← шаги по порядку:
-      - name: Setup Python    ←   установить Python
-      - name: Install dependencies   ←   поставить зависимости из requirements.txt
-      - name: Run tests       ←   запустить pytest
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest tests/ -v
