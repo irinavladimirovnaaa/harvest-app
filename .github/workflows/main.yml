@@ -1,1 +1,13 @@
+name: Harvest Tests        ← название проверки, оно появится во вкладке Actions
 
+on:                        ← когда запускать:
+  push:                    ←   при каждой отправке кода (push)
+  pull_request:            ←   и при создании Pull Request
+
+jobs:                      ← какие работы выполнить:
+  test:                    ←   работа с именем test
+    runs-on: windows-latest   ← на виртуальной машине с Windows
+    steps:                    ← шаги по порядку:
+      - name: Setup Python    ←   установить Python
+      - name: Install dependencies   ←   поставить зависимости из requirements.txt
+      - name: Run tests       ←   запустить pytest
